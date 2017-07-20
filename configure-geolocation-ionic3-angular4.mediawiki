@@ -20,11 +20,12 @@ import { Geolocation } from '@ionic-native/geolocation';
     AboutPage,
     ContactPage,
     HomePage,
-    TabsPage
+    TabsPage,
+    FarmersPage
   ],
   imports: [
     BrowserModule,
-    IonicModule.forRoot(MyApp)
+    IonicModule.forRoot(MyApp,{tabsPlacement: 'top'})
   ],
   bootstrap: [IonicApp],
   entryComponents: [
@@ -33,43 +34,32 @@ import { Geolocation } from '@ionic-native/geolocation';
     ContactPage,
     HomePage,
     TabsPage,
+    FarmersPage
   ],
   providers: [
     StatusBar,
     SplashScreen,
     {provide: ErrorHandler, useClass: IonicErrorHandler},
-    Geolocation // add this geolocation in provider part
+    Geolocation
   ]
 })
+export class AppModule {}
 
 
 edit home.ts file for find my gps coordinates
 
-import { Component } from '@angular/core';
-import { NavController } from 'ionic-angular';
+ import { Geolocation } from '@ionic-native/geolocation';
+ import { Platform } from 'ionic-angular';
 
-//add this below two line for import geolocation and dependency plugin
-import { Geolocation } from '@ionic-native/geolocation';
-import { Platform } from 'ionic-angular';
-
-@Component({
-  selector: 'page-home',
-  templateUrl: 'home.html'
-})
-export class HomePage {
-  // inject this two plugin in your constructor function
   constructor(public navCtrl: NavController, private platform: Platform, private geolocation: Geolocation) {
-
   }
 
   getGeoLocation() {
-    //this is the actual code for getting gps coordinate
     this.platform.ready().then(() => {
       this.geolocation.getCurrentPosition().then(pos => {
-       alert('lat: ' + pos.coords.latitude + ' long ' + pos.coords.longitude);
+        console.log('lat: ' + pos.coords.latitude + ' long ' + pos.coords.longitude);
       })
     })
   }
-}
 
 // when i call getGeoLocation function app give a alert message to show gps coordinate
