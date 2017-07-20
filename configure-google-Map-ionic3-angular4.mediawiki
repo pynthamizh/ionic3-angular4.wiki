@@ -1,0 +1,57 @@
+reference url: https://ionicframework.com/docs/native/google-maps/
+
+install google api plugin
+```
+cordova plugin add cordova-plugin-googlemaps --variable API_KEY_FOR_ANDROID="your android api key" --variable API_KEY_FOR_IOS="your ios api key"
+```
+```
+npm install --save @ionic-native/google-maps
+```
+add in your app.module.ts
+ import { GoogleMaps } from '@ionic-native/google-maps'
+
+ providers: [GoogleMaps]
+
+add in your home.ts file
+
+  import {  GoogleMaps,  GoogleMap,  GoogleMapsEvent,  LatLng,  CameraPosition,  MarkerOptions,  Marker } from 
+  '@ionicnative/google-maps';
+
+  constructor(public navCtrl: NavController, private platform: Platform, private geolocation: Geolocation, private 
+  googleMaps: GoogleMaps) {
+    this.platform.ready().then(() => {
+      this.loadMap()
+    })
+  }
+
+  loadMap() {
+    let element: HTMLElement = document.getElementById('map');
+    let map: GoogleMap = this.googleMaps.create(element);   
+    map.one(GoogleMapsEvent.MAP_READY).then(
+      () => {
+        console.log('Map is ready!');
+        // Now you can add elements to the map like the marker
+      }
+    );
+    // create LatLng object
+    let ionic: LatLng = new LatLng(43.0741904,-89.3809802);
+    // create CameraPosition
+    let position: CameraPosition = {
+      target: ionic,
+      zoom: 18,
+      tilt: 30
+    };
+    // move the map's camera to position
+    map.moveCamera(position)
+    // create new marker
+    let markerOptions: MarkerOptions = {
+      position: ionic,
+      title: 'Ionic'
+    };
+    map.addMarker(markerOptions)
+      .then((marker: Marker) => {
+        marker.showInfoWindow();
+      });
+   }
+
+
