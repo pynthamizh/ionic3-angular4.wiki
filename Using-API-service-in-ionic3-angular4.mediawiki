@@ -1,0 +1,38 @@
+open terminal
+navigate to your current project directory(../your_project_directory/)
+install http module
+```
+ionic cordova plugin add cordova-plugin-http
+```
+save http into your ionic native
+```
+npm install --save @ionic-native/http
+```
+add this bellow lines to your app.module.ts
+
+ import { HttpModule } from '@angular/http';
+
+add this line to your import parth in app.module.ts
+ imports: [HttpModule]
+
+add this line to your home.ts
+ import { Http, Headers } from '@angular/http';
+ import 'rxjs/add/operator/map'; 
+
+inject that HttpModule into your constructor function
+ constructor(public navCtrl: NavController, private http: Http)
+
+add getApiData function in home.ts file inside the class
+ getApiData() {
+    let headers = new Headers();
+    headers.append('Authorization', 'Basic ' + window.btoa("userName:password"));
+    return this.http.get("http://your/webservice/url/", { headers: headers })
+      .map(res => res.json());
+  }
+
+call getApiData function inside the constructor function
+ constructor(public navCtrl: NavController, private http: Http) {
+  this.getApiData().subscribe(data => {
+    console.log(data); // it will print the api data
+  })
+ }
