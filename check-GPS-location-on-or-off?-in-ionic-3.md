@@ -24,7 +24,7 @@ import { Diagnostic } from '@ionic-native/diagnostic'; // check gps on or off?
 ```
 crate a reference for Diagnostic in constructor function home.ts file
 ```
-constructor(public navCtrl: NavController, private http:Http, private callNumber: CallNumber, private geolocation: Geolocation, private platform: Platform, private diagnostic: Diagnostic,) {
+constructor(public navCtrl: NavController, private diagnostic: Diagnostic,) {
    this.diagnostic.isLocationEnabled().then(
       (isAvailable) => {
         console.log('Is available? ' + isAvailable);
