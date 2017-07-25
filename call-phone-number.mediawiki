@@ -1,0 +1,49 @@
+install cordova plugin
+```
+ionic cordova plugin add call-number
+```
+
+install ionic native plugin
+```
+npm install --save @ionic-native/call-number
+```
+
+import CallNumber package in your app.module.ts
+```
+import { CallNumber } from '@ionic-native/call-number';
+```
+
+add CallNumber into your provider in app.module.ts
+```
+ providers: [
+  ....,
+  CallNumber
+ ]
+```
+
+import your CallNumber package you wanted app page i used in home.ts
+```
+import { CallNumber } from '@ionic-native/call-number';
+```
+
+inject CallNumber into constructor function
+```
+constructor(public navCtrl: NavController, private http:Http, private callNumber: CallNumber) {
+}
+```
+
+create function that hold the callNumber code
+```
+callPhone(number) {
+    console.log(number);
+    this.callNumber.callNumber(number, true)
+      .then(() => console.log('success'), err => console.log(err))
+  }
+```
+
+call it from your constructor function and also pass the phone number
+```
+constructor(public navCtrl: NavController, private http:Http, private callNumber: CallNumber) {
+  this.callPhone('9585365832');
+}
+```
