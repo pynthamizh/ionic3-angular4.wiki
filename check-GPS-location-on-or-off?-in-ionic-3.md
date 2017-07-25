@@ -22,7 +22,7 @@ import Diagnostic plugin in your home.ts file
 ```
 import { Diagnostic } from '@ionic-native/diagnostic'; // check gps on or off?
 ```
-crate a reference for Diagnostic in constructor function home.ts file
+create a reference for Diagnostic in constructor function home.ts file
 ```
 constructor(public navCtrl: NavController, private diagnostic: Diagnostic,) {
    this.diagnostic.isLocationEnabled().then(
