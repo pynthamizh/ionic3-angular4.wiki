@@ -1,6 +1,6 @@
 install cordova plugin
 ```
-ionic plugin add cordova.plugins.diagnostic
+ionic cordova plugin add cordova.plugins.diagnostic
 ```
 
 install ionic native plugin
